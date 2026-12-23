@@ -33,7 +33,9 @@ In self-hosted n8n, open **Settings > Community nodes > Install** and enter:
 
 ## Use it in an AI Agent
 
-Add StaticBox as a tool to an **AI Agent** node, once for each operation the agent needs. **Open URL**, **Click** and **Type Text** are a good start. Let the model fill in the URL, ref and text.
+Import [AI Agent with a StaticBox browser](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/ai-agent.json) and choose your StaticBox and model credentials. It has the four tools most agents need: Open URL, Click, Type Text and Read.
+
+To build your own, add StaticBox as a tool to an **AI Agent** node, once for each operation, and let the model fill in the URL, ref and text.
 
 Then ask, for example: `Open https://news.ycombinator.com and give me the three top stories with their links.`
 
