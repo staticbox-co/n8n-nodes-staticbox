@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Example workflow: an AI Agent that uses the browser
+
 ## 0.2.0
 
 - Read, click, type, scroll, list elements and take screenshots, next to opening and checking a page
