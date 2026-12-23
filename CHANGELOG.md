@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- The node shows up when you search for StaticBox, browser or screenshot in the nodes panel
+- The credential says where to get a free browser and takes the whole line from Connect agent
+
 ## 0.2.1
 
 - Example workflow: an AI Agent that uses the browser

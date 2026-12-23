@@ -33,7 +33,7 @@ test('the node and its credential use one fixed address', () => {
 	assert.equal(node.usableAsTool, true);
 	assert.equal(node.credentials[0].name, credential.name);
 	assert.equal(credential.test.request.baseURL, 'https://staticbox.co');
-	assert.equal(credential.properties[0].typeOptions.password, true);
+	assert.equal(credential.properties.find(({ name }) => name === 'apiKey').typeOptions.password, true);
 });
 
 test('every operation reaches its action', async () => {
@@ -87,4 +87,11 @@ test('an error says how to go on and repeats no private link', async () => {
 	assert.match(explain(401, {}), /does not know this API key/);
 	assert.match(explain(422, { message: 'take a new snapshot and use a current ref' }), /List Elements/);
 	assert.match(explain(502, {}), /502/);
+});
+
+test('the node shows up in the search of the nodes panel', () => {
+	// n8n keeps nodes of the category AI out of the normal search.
+	const { codex } = new StaticBox().description;
+	assert.ok(!codex.categories.includes('AI'));
+	assert.ok(codex.alias.includes('browser'));
 });
