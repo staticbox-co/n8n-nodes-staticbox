@@ -10,6 +10,8 @@ In self-hosted n8n, open **Settings > Community nodes > Install** and enter:
 @staticbox/n8n-nodes-staticbox
 ```
 
+n8n 3 installs community nodes from npm only when the server runs with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`. Without it, n8n says that the package is not vetted for installation. Set it and restart n8n.
+
 ## Connect
 
 1. [Start a free browser](https://staticbox.co/start?ref=n8n_node) and enter your email to keep it for 7 days, no card needed. Without an email it stops after 5 minutes. After the 7 days it is $5 a month.
