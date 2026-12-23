@@ -1,0 +1,32 @@
+{
+  "name": "Check a page with StaticBox",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "d4ad8239-2c0f-40b1-9254-2ae39838437a",
+      "name": "Run page check"
+    },
+    {
+      "parameters": {
+        "resource": "page",
+        "operation": "checkPage",
+        "url": "https://example.com/"
+      },
+      "type": "@staticbox/n8n-nodes-staticbox.staticBox",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "id": "dd074d54-f6e4-45dc-acf5-19a60c2cf9cd",
+      "name": "Check page in StaticBox"
+    }
+  ],
+  "connections": {
+    "Run page check": {
+      "main": [[{"node": "Check page in StaticBox", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "active": false
+}
