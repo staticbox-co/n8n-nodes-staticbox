@@ -4,7 +4,9 @@ Give your n8n workflows and AI agents a real Chrome browser. It runs in the clou
 
 ## Install
 
-In self-hosted n8n, open **Settings > Community nodes > Install** and enter:
+In n8n, open a workflow, press **+** and search for `StaticBox`. Select it and press **Install node**. This works on n8n Cloud and in self-hosted n8n, and needs an owner or admin account.
+
+If the search does not show StaticBox, install it from npm. This works in self-hosted n8n only: open **Settings > Community nodes > Install** and enter:
 
 ```
 @staticbox/n8n-nodes-staticbox
@@ -37,13 +39,15 @@ n8n 3 installs community nodes from npm only when the server runs with `N8N_UNVE
 
 Import [AI Agent with a StaticBox browser](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/ai-agent.json) and choose your StaticBox and model credentials. It has the four tools most agents need: Open URL, Click, Type Text and Read.
 
+Download the file on its GitHub page with **Download raw file**. In a new workflow, open the **...** menu next to its name, choose **Import JSON** and pick the file. If n8n offers its own MCP connector, press **Skip**.
+
 To build your own, add StaticBox as a tool to an **AI Agent** node, once for each operation, and let the model fill in the URL, ref and text.
 
 Then ask, for example: `Open https://news.ycombinator.com and give me the three top stories with their links.`
 
 ## Check a page after a deployment
 
-Import [Check a page with StaticBox](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/check-page.json), choose your credential and replace the URL with a page you manage. The page is fine when `status` is 200 and `problems` is empty.
+Import [Check a page with StaticBox](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/check-page.json) the same way, choose your credential and replace the URL with a page you manage. The page is fine when `status` is 200 and `problems` is empty.
 
 ## Sites that need an account
 
