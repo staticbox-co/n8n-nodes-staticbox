@@ -2,7 +2,10 @@
 	"node": "@staticbox/n8n-nodes-staticbox.staticBox",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Development", "AI", "Productivity"],
+	"categories": [
+		"Development",
+		"Productivity"
+	],
 	"resources": {
 		"credentialDocumentation": [
 			{
@@ -15,8 +18,13 @@
 			}
 		]
 	},
-	"subcategories": {
-		"AI": ["Tools"],
-		"Tools": ["Other Tools"]
-	}
+	"alias": [
+		"browser",
+		"chrome",
+		"web",
+		"scrape",
+		"screenshot",
+		"playwright",
+		"puppeteer"
+	]
 }
