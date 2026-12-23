@@ -33,7 +33,7 @@ test('the node and its credential use one fixed address', () => {
 	assert.equal(node.usableAsTool, true);
 	assert.equal(node.credentials[0].name, credential.name);
 	assert.equal(credential.test.request.baseURL, 'https://staticbox.co');
-	assert.equal(credential.properties[0].typeOptions.password, true);
+	assert.equal(credential.properties.find(({ name }) => name === 'apiKey').typeOptions.password, true);
 });
 
 test('every operation reaches its action', async () => {

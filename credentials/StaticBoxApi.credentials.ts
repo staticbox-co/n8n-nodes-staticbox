@@ -13,6 +13,13 @@ export class StaticBoxApi implements ICredentialType {
 	documentationUrl = 'https://github.com/staticbox-co/n8n-nodes-staticbox#connect';
 	properties: INodeProperties[] = [
 		{
+			displayName:
+				'No browser yet? <a href="https://staticbox.co/start?ref=n8n_node" target="_blank">Start one free</a>, no card needed. In it, open the menu, choose Connect agent and copy the line. Paste it below.',
+			name: 'startNotice',
+			type: 'notice',
+			default: '',
+		},
+		{
 			displayName: 'API Key',
 			name: 'apiKey',
 			type: 'string',
@@ -25,7 +32,13 @@ export class StaticBoxApi implements ICredentialType {
 	];
 	authenticate: IAuthenticateGeneric = {
 		type: 'generic',
-		properties: { headers: { Authorization: '=Bearer {{$credentials.apiKey}}' } },
+		properties: {
+			headers: {
+				// Connect agent copies a whole line. The key is cut out of it.
+				Authorization:
+					'=Bearer {{ ($credentials.apiKey.match(/sb_[A-Za-z0-9_-]{32}/) || [$credentials.apiKey.trim()])[0] }}',
+			},
+		},
 	};
 	test: ICredentialTestRequest = {
 		request: { baseURL: 'https://staticbox.co', url: '/api/me', method: 'GET' },

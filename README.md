@@ -15,8 +15,8 @@ n8n 3 installs community nodes from npm only when the server runs with `N8N_UNVE
 ## Connect
 
 1. [Start a free browser](https://staticbox.co/start?ref=n8n_node) and enter your email to keep it for 7 days, no card needed. Without an email it stops after 5 minutes. After the 7 days it is $5 a month.
-2. In the browser, open the menu, choose **Connect agent** and press **Create the line to paste**. Copy the key in it, the part that starts with `sb_`.
-3. In n8n, create a **StaticBox API** credential and paste the key.
+2. In the browser, open the menu, choose **Connect agent** and press **Create the line to paste** and copy it.
+3. In n8n, create a **StaticBox API** credential and paste the line. The node finds the key in it.
 
 ## What it does
 
