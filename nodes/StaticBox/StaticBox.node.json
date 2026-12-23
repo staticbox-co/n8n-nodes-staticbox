@@ -1,0 +1,22 @@
+{
+	"node": "@staticbox/n8n-nodes-staticbox.staticBox",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "AI", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/staticbox-co/n8n-nodes-staticbox#connect"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/staticbox-co/n8n-nodes-staticbox"
+			}
+		]
+	},
+	"subcategories": {
+		"AI": ["Tools"],
+		"Tools": ["Other Tools"]
+	}
+}
