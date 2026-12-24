@@ -93,5 +93,5 @@ test('the node shows up in the search of the nodes panel', () => {
 	// n8n keeps nodes of the category AI out of the normal search.
 	const { codex } = new StaticBox().description;
 	assert.ok(!codex.categories.includes('AI'));
-	assert.ok(codex.alias.includes('browser'));
+	for (const word of ['browser', 'login', 'session', 'cookies']) assert.ok(codex.alias.includes(word), word);
 });

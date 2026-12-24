@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- The node also shows up when you search for login, session or cookies in the nodes panel
+- The description says that the browser keeps your logins
+
 ## 0.2.2
 
 - The node shows up when you search for StaticBox, browser or screenshot in the nodes panel
