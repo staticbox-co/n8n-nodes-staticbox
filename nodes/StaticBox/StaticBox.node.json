@@ -25,6 +25,9 @@
 		"scrape",
 		"screenshot",
 		"playwright",
-		"puppeteer"
+		"puppeteer",
+		"login",
+		"session",
+		"cookies"
 	]
 }
