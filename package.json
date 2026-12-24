@@ -1,7 +1,7 @@
 {
 	"name": "@staticbox/n8n-nodes-staticbox",
 	"version": "0.2.2",
-	"description": "An always-on Chrome browser for n8n workflows and AI agents: open, read, click, type, screenshot and check pages",
+	"description": "A real Chrome browser that keeps your logins, for n8n workflows and AI agents: open, read, click, type, screenshot and check pages",
 	"license": "MIT",
 	"homepage": "https://github.com/staticbox-co/n8n-nodes-staticbox",
 	"keywords": [
