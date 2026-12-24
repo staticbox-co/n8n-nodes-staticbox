@@ -48,7 +48,7 @@ export class StaticBox implements INodeType {
 		codex,
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Open, read, click, type and check web pages in your own always-on Chrome browser',
+		description: 'Open, read, click, type and check web pages in your own Chrome browser that keeps your logins',
 		defaults: { name: 'StaticBox' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
