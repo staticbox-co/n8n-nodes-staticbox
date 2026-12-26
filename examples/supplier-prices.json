@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "### How it works\nFor shops and buyers whose supplier prices show only after signing in. Every weekday the workflow opens each product page from your list in a StaticBox browser, where you signed in once yourself. No password goes through n8n.\n\nGemini quotes the price from the page. The workflow checks that the quote is really there and compares it with the last saved price. You get one email with the changes, the biggest first. The email also names products it could not check, for example when the supplier signed you out. No changes, no email.\n\n### Setup\n1. Install the verified community node **StaticBox** (`@staticbox/n8n-nodes-staticbox`, tested with 0.2.3): press **+**, search for StaticBox, press **Install node**.\n2. Start a free browser at [staticbox.co/start](https://staticbox.co/start?ref=n8n_template) and confirm your email. It is free for 7 days without a card, then $5 a month.\n3. In the browser menu choose **Connect agent**, copy the line and paste it into a StaticBox credential in **Open the product page**.\n4. Add your Gemini and SMTP credentials.\n5. Run **Run setup once**. In your browser open staticbox.co/demo-store and sign in with demo / demo.\n6. Fill in **Settings**, then run the workflow. To see an alert, change a last_price in the table and run it again.\n7. Replace the practice products with your own, sign in to your supplier in the same browser, and publish.\n\n### Limits\nTested with n8n 3.7.5. Some sites refuse automated visits or end sign-ins after a few days. Check your supplier's terms.",
+        "content": "### How it works\nFor shops and buyers whose supplier prices show only after signing in. Every weekday the workflow opens each product page from your list in a StaticBox browser, where you signed in once yourself. No password goes through n8n.\n\nGemini quotes the price from the page. The workflow checks that the quote is really there and compares it with the last saved price. You get one email with the changes, the biggest first. The email also names products it could not check, for example when the supplier signed you out. No changes, no email.\n\n### Setup\n1. Install the verified community node **StaticBox** (`@staticbox/n8n-nodes-staticbox`, tested with 0.2.3): press **+**, search for StaticBox, press **Install node**.\n2. Start a free browser at [staticbox.co/start](https://staticbox.co/start?ref=n8n_template) and confirm your email. It is free for 7 days without a card, then $5 a month.\n3. In the browser menu choose **Connect agent**, copy the line and paste it into a StaticBox credential in **Open the product page**.\n4. Add your Gemini and SMTP credentials.\n5. Run **Run setup once**. In your browser open staticbox.co/demo-store and sign in with demo / demo.\n6. Enter your two email addresses in **Settings**, then run the workflow. To see an alert, change a last_price in the table and run it again.\n7. Replace the practice products with your own, sign in to your supplier in the same browser, and publish.\n\n### Limits\nTested with n8n 3.7.5. Some sites refuse automated visits or end sign-ins after a few days. Check your supplier's terms.",
         "height": 640,
         "width": 560
       },
@@ -235,13 +235,13 @@
             {
               "id": "a1",
               "name": "email_to",
-              "value": "you@example.com",
+              "value": "YOUR_EMAIL",
               "type": "string"
             },
             {
               "id": "a2",
               "name": "email_from",
-              "value": "prices@example.com",
+              "value": "YOUR_SENDER_EMAIL",
               "type": "string"
             },
             {
