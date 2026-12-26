@@ -1,25 +1,25 @@
 {
-  "name": "Track supplier prices behind a login with StaticBox, Gemini and email alerts",
+  "name": "Protect product margins when supplier prices change with StaticBox, Gemini and email approval",
   "nodes": [
     {
       "parameters": {
-        "content": "### How it works\nFor shops and buyers whose supplier prices show only after signing in. Every weekday the workflow opens each product page from your list in a StaticBox browser, where you signed in once yourself. No password goes through n8n.\n\nGemini quotes the price from the page. The workflow checks that the quote is really there and compares it with the last saved price. You get one email with the changes, the biggest first. The email also names products it could not check, for example when the supplier signed you out. No changes, no email.\n\n### Setup\n1. Install the verified community node **StaticBox** (`@staticbox/n8n-nodes-staticbox`, tested with 0.2.3): press **+**, search for StaticBox, press **Install node**.\n2. Start a free browser at [staticbox.co/start](https://staticbox.co/start?ref=n8n_template) and confirm your email. It is free for 7 days without a card, then $5 a month.\n3. In the browser menu choose **Connect agent**, copy the line and paste it into a StaticBox credential in **Open the product page**.\n4. Add your Gemini and SMTP credentials.\n5. Run **Run setup once**. In your browser open staticbox.co/demo-store and sign in with demo / demo.\n6. Enter your two email addresses in **Settings**, then run the workflow. To see an alert, change a last_price in the table and run it again.\n7. Replace the practice products with your own, sign in to your supplier in the same browser, and publish.\n\n### Limits\nTested with n8n 3.7.5. Some sites refuse automated visits or end sign-ins after a few days. Check your supplier's terms.",
-        "height": 640,
-        "width": 560
+        "content": "### How it works\nProtects the margin of shops and resellers whose supplier prices show only after signing in.\n\nEvery weekday the workflow opens your product pages in a StaticBox browser, where you signed in once yourself. No password goes through n8n. Gemini quotes each price; a quote that is not on the page is refused. You get one email with price changes and with pages it could not check.\n\nIf a new supplier price pushes a product below your minimum margin, a second email proposes the selling price that restores it. Nothing changes until you press **Approve**. You are asked once per supplier price.\n\n### Setup\n1. Install the verified node **StaticBox** (`@staticbox/n8n-nodes-staticbox`, tested with 0.2.3): [how to install](https://docs.n8n.io/integrations/community-nodes/installation-and-management).\n2. Start a browser at [staticbox.co/start](https://staticbox.co/start?ref=n8n_template) and confirm your email: free for 7 days without a card, then $5 a month.\n3. In its menu choose **Connect agent** and paste the copied line into a StaticBox credential.\n4. Add Gemini and SMTP credentials, and your two addresses in **Settings**.\n5. Run **Run setup once**. In your browser open staticbox.co/demo-store and sign in with demo / demo.\n6. Run the workflow. One practice product is below its margin, so you get an approval email.\n7. Enter your own products in the table, sign in to your supplier in the same browser, and publish.\n\n### Customization\nReplace **Save the new selling prices** with Shopify or WooCommerce to update your shop.\n\n### Limits\nTested with n8n 3.7.5. Enter selling prices without tax, in the supplier's currency. Some sites refuse automated visits or end sign-ins after a few days. Check your supplier's terms.",
+        "height": 800,
+        "width": 600
       },
       "id": "f3114d88-7e77-51c0-8bfc-f5ea30bbd626",
       "name": "About this template",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1120,
+        -1160,
         -240
       ]
     },
     {
       "parameters": {
         "content": "## Preview\n![The workflow](https://raw.githubusercontent.com/staticbox-co/n8n-nodes-staticbox/master/examples/supplier-prices.png)",
-        "height": 400,
+        "height": 460,
         "width": 1220,
         "color": 7
       },
@@ -29,12 +29,12 @@
       "typeVersion": 1,
       "position": [
         -520,
-        820
+        1040
       ]
     },
     {
       "parameters": {
-        "content": "## Run once: create the table\nMakes the data table \"Supplier prices\" and adds three products from a practice store. Running it again changes nothing you entered.",
+        "content": "## Run once: create the table\nMakes the data table \"Supplier prices\" and adds three products from a practice store, each with a selling price and a minimum margin. Run it once: a second run resets the practice products.",
         "height": 340,
         "width": 900,
         "color": 7
@@ -82,7 +82,7 @@
     },
     {
       "parameters": {
-        "content": "## Report, then save\nOne email for all changes and problems. No email when there are none. Prices are saved last, so a failed email is reported again.",
+        "content": "## Report, then save\nOne email for all changes and problems. No email when there are none. Prices are saved after the email, so a failed one is reported again.",
         "height": 420,
         "width": 1380,
         "color": 7
@@ -131,6 +131,14 @@
               "type": "string"
             },
             {
+              "name": "selling_price",
+              "type": "number"
+            },
+            {
+              "name": "min_margin_percent",
+              "type": "number"
+            },
+            {
               "name": "status",
               "type": "string"
             },
@@ -155,7 +163,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const url = 'https://staticbox.co/demo-store/products';\nreturn ['Canvas Backpack', 'Fleece Jacket', 'Water Bottle'].map((product) => ({ json: { product, url } }));"
+        "jsCode": "const url = 'https://staticbox.co/demo-store/products';\nreturn [\n  { product: 'Canvas Backpack', url, selling_price: 99, min_margin_percent: 30 },\n  { product: 'Fleece Jacket', url, selling_price: 55, min_margin_percent: 30 },\n  { product: 'Water Bottle', url, selling_price: 29, min_margin_percent: 30 },\n].map((json) => ({ json }));"
       },
       "id": "88a73bbc-3f52-5cae-a577-4cae29d4e645",
       "name": "Practice products",
@@ -194,7 +202,9 @@
           "mappingMode": "defineBelow",
           "value": {
             "product": "={{ $json.product }}",
-            "url": "={{ $json.url }}"
+            "url": "={{ $json.url }}",
+            "selling_price": "={{ $json.selling_price }}",
+            "min_margin_percent": "={{ $json.min_margin_percent }}"
           }
         },
         "options": {}
@@ -301,7 +311,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// One item per product: what the browser returned, next to the row from the table.\nconst products = $('Get the product list').all();\nreturn $input.all().map((item, i) => {\n  const row = products[i].json;\n  const page = item.json;\n  // Element refs help an agent click. They are noise here.\n  const text = String(page.snapshot || '').replace(/ \\[[^\\]\\n]*\\]/g, '').slice(0, 20000);\n  const asked = String(row.url || '').split(/[?#]/)[0];\n  const got = String(page.url || '').split(/[?#]/)[0];\n  const signInPage = /textbox \"[^\"\\n]*(password|passwort|mot de passe|contrase|senha)/i.test(text)\n    || (got !== asked && /(log|sign)[-_]?in|\\/auth/i.test(got));\n\n  let state = 'ok';\n  let detail = '';\n  if (page.error) { state = 'page failed'; detail = String(page.error); }\n  else if (signInPage) { state = 'signed out'; detail = 'The supplier asks for a sign-in. Open your browser at staticbox.co/box and sign in there once.'; }\n  else if (Number(page.status) >= 400) { state = 'page failed'; detail = `The site answered with status ${page.status}.`; }\n  else if (!text.trim()) { state = 'page failed'; detail = 'The page was empty.'; }\n\n  return {\n    json: {\n      id: row.id, product: row.product, url: row.url,\n      last_price: row.last_price ?? null, currency: row.currency || '',\n      state, detail, page_text: state === 'ok' ? text : '',\n    },\n    pairedItem: { item: i },\n  };\n});"
+        "jsCode": "// One item per product: what the browser returned, next to the row from the table.\nconst products = $('Get the product list').all();\nreturn $input.all().map((item, i) => {\n  const row = products[i].json;\n  const page = item.json;\n  // Element refs help an agent click. They are noise here.\n  const text = String(page.snapshot || '').replace(/ \\[[^\\]\\n]*\\]/g, '').slice(0, 20000);\n  const asked = String(row.url || '').split(/[?#]/)[0];\n  const got = String(page.url || '').split(/[?#]/)[0];\n  const signInPage = /textbox \"[^\"\\n]*(password|passwort|mot de passe|contrase|senha)/i.test(text)\n    || (got !== asked && /(log|sign)[-_]?in|\\/auth/i.test(got));\n\n  let state = 'ok';\n  let detail = '';\n  if (page.error) { state = 'page failed'; detail = String(page.error); }\n  else if (signInPage) { state = 'signed out'; detail = 'The supplier asks for a sign-in. Open your browser at staticbox.co/box and sign in there once.'; }\n  else if (Number(page.status) >= 400) { state = 'page failed'; detail = `The site answered with status ${page.status}.`; }\n  else if (!text.trim()) { state = 'page failed'; detail = 'The page was empty.'; }\n\n  return {\n    json: {\n      id: row.id, product: row.product, url: row.url,\n      last_price: row.last_price ?? null, currency: row.currency || '',\n      selling_price: row.selling_price ?? null, min_margin_percent: row.min_margin_percent ?? null,\n      state, detail, page_text: state === 'ok' ? text : '',\n    },\n    pairedItem: { item: i },\n  };\n});"
       },
       "id": "7e12378f-9060-5602-aa70-26d5600b014e",
       "name": "Check the page",
@@ -529,6 +539,155 @@
         2820,
         340
       ]
+    },
+    {
+      "parameters": {
+        "content": "## Keep the margin, with your approval\nWorks out the selling price that restores your minimum margin and asks you by email. No answer within 3 days, or Decline: your prices stay as they are.",
+        "height": 420,
+        "width": 1380,
+        "color": 7
+      },
+      "id": "65d22959-d388-5bfa-87af-c50b5cf02747",
+      "name": "Section: margin",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// After a new supplier price: is the margin still what you want?\n// Margin = (selling price - supplier price) / selling price\nconst money = (n, sign) => /^[A-Z]{3}$/.test(sign) ? `${Number(n).toFixed(2)} ${sign}` : `${sign}${Number(n).toFixed(2)}`;\nconst rows = $('Write the report').first().json.products;\nconst proposals = [];\nfor (const r of rows) {\n  // Asked once per supplier price: a product without a new price is not asked about again.\n  if (!['first price', 'price up', 'price down'].includes(r.state)) continue;\n  const minimum = Number(r.min_margin_percent);\n  if (!(r.selling_price > 0) || !(minimum > 0 && minimum < 100)) continue;\n  const margin = (r.selling_price - r.new_price) / r.selling_price * 100;\n  if (margin >= minimum) continue;\n  // Smallest price, rounded up to a cent, that brings the margin back\n  const needed = Math.ceil(Number((r.new_price / (1 - minimum / 100) * 100).toFixed(6))) / 100;\n  proposals.push({\n    id: r.id, product: r.product, selling_price: needed,\n    line: `${r.product}: ${money(r.selling_price, r.currency)} -> ${money(needed, r.currency)} (supplier price ${money(r.new_price, r.currency)}, margin now ${Math.floor(margin * 10) / 10}%, your minimum ${minimum}%)`,\n  });\n}\n// No item = the workflow ends here\nif (!proposals.length) return [];\nreturn [{ json: {\n  count: proposals.length,\n  message: `These products earn less than your minimum margin. Approve to save the new selling prices.\\n\\n${proposals.map((p) => p.line).join('\\n')}`,\n  proposals,\n} }];"
+      },
+      "id": "2bfb4b05-687c-5bdc-8cfd-ff6b8e5bc5e0",
+      "name": "Find products below their margin",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "fromEmail": "={{ $('Settings').first().json.email_from }}",
+        "toEmail": "={{ $('Settings').first().json.email_to }}",
+        "subject": "=Approve {{ $json.count }} new selling {{ $json.count === 1 ? 'price' : 'prices' }}?",
+        "message": "={{ $json.message }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Decline"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 3,
+              "resumeUnit": "days"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "08001bfd-22b9-5c2d-a5b9-7f53220d71a9",
+      "name": "Ask to approve the new prices",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1960,
+        800
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e1e49315-c117-5ae3-9369-0531c40f8924",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per approved product\nreturn $('Find products below their margin').first().json.proposals.map(({ id, product, selling_price }) => ({ json: { id, product, selling_price } }));"
+      },
+      "id": "069a30a6-62b1-5f0d-b3b2-c7a216b90541",
+      "name": "List the approved prices",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Supplier prices"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "selling_price": "={{ $json.selling_price }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "8762b77e-20dc-5795-b023-d4a1a77dc3b9",
+      "name": "Save the new selling prices",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2680,
+        740
+      ]
     }
   ],
   "connections": {
@@ -571,6 +730,61 @@
           {
             "node": "Find the price",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the prices": {
+      "main": [
+        [
+          {
+            "node": "Find products below their margin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find products below their margin": {
+      "main": [
+        [
+          {
+            "node": "Ask to approve the new prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask to approve the new prices": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "List the approved prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List the approved prices": {
+      "main": [
+        [
+          {
+            "node": "Save the new selling prices",
+            "type": "main",
             "index": 0
           }
         ]

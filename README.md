@@ -49,11 +49,11 @@ Then ask, for example: `Open https://news.ycombinator.com and give me the three 
 
 Import [Check a page with StaticBox](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/check-page.json) the same way, choose your credential and replace the URL with a page you manage. The page is fine when `status` is 200 and `problems` is empty.
 
-## Track supplier prices behind a login
+## Protect your margin when a supplier price changes
 
-Import [Track supplier prices](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/supplier-prices.json) the same way. Every weekday it opens your product pages in the browser where you signed in, reads each price, and emails you only when a price changed or a page could not be checked. It needs a Gemini and an SMTP credential. The yellow note in the workflow has the setup steps and three practice products.
+Import [Protect product margins](https://github.com/staticbox-co/n8n-nodes-staticbox/blob/master/examples/supplier-prices.json) the same way. Every weekday it opens your product pages in the browser where you signed in, reads each price, and emails you the changes. If a new supplier price pushes a product below your minimum margin, a second email proposes the selling price that restores it, and saves it only when you press Approve. It needs a Gemini and an SMTP credential. The yellow note in the workflow has the setup steps and three practice products.
 
-![Workflow that reads supplier prices and emails the changes](https://raw.githubusercontent.com/staticbox-co/n8n-nodes-staticbox/master/examples/supplier-prices.png)
+![Workflow that reads supplier prices and asks you to approve new selling prices](https://raw.githubusercontent.com/staticbox-co/n8n-nodes-staticbox/master/examples/supplier-prices.png)
 
 ## Sites that need an account
 
